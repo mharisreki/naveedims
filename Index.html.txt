@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NAVEEDIMs COMPOSITION ONLINE QUIZ</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #f7f0ac, #acf7f0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1f3e96;
+        }
+
+        .quiz-container {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .question {
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option {
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .next-button {
+            background-color: #1f3e96;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .next-button:hover {
+            background-color: #162f70;
+        }
+    </style>
+</head>
+<body>
+
+<h1>NAVEEDIMS COMPOSITION ONLINE QUIZ</h1>
+
+<div class="quiz-container active">
+    <div class="question">1. Bed of Thorns means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A very comfortable situation</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A situation full of difficulties</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A bed made of flowers</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A temporary shelter</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">2. Aim at means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,true)">A) Point towards a target</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Move quickly</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Forget something</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Explain something</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">3. Apologize to is used for:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Reason</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Person</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Object</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Place</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">4. A Blue Stocking means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A fashionable woman</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) An educated or intellectual woman</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A lazy girl</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A wealthy lady</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">5. Choose the correct meaning of **Augur**:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A tool for boring holes</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) To predict or foretell</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) To repair wood</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) To carve patterns</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">6. A Bird’s Eye View means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A very close view</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A very distant unclear view</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A general or broad view of something</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A painted view of birds</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">7. Diagnosis refers to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Giving medicine</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Identifying a disease</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Treating a patient</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Operating a patient</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">8. A Bad Egg means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) An honest person</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A worthless or dishonest person</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A new learner</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A very lucky person</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">9. **Complaisant** means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Self-satisfied</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Willing to please others</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Very strict</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Fearful</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">10. A Breathing-Space means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A crowded area</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A short rest or pause</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A noisy environment</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A long journey</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">11. **Prosecute** means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) To punish someone repeatedly</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) To treat someone cruelly</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) To take legal action against someone</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) To protect someone</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">12. Apply for is used when referring to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A reason</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A person</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A job / post / request</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A place</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">13. **Envy** means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Fear of losing something you have</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Dislike of others</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Desire to have what another has</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Hatred for success</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">14. A Black Sheep refers to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) The most respected member of a group</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A member who is ashamed or a disgrace to the group</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A highly talented person</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A very friendly person</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">15. Surveillance means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Careless watching</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Heavy punishment</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Close observation / watch</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Final decision</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">16. Feigned means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Real</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Imagined</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Pretended</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Forced</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">17. Trifling / Trivial: Both words mean:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Important</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Very costly</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Very small or unimportant</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Related to travel</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">18. Oracy means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Skill in reading</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Skill in speaking</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Skill in writing</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Skill in listening</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">19. Angry at / about is used for:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Food</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Animals</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Situations / things</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Friends</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">20. A Brainwave means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A foolish thought</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A sudden clever idea</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A long discussion</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) An emotional reaction</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">21. Reconciliation means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Refining</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Agreement or making peace</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Separation</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Protest</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">22. An **illusion** / **delusion**. A delusion is:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A harmless trick of the eye</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A false belief strongly held despite evidence</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A dream</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A daydream</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">23. Dexterity means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Laziness</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Hand skill or ability</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Foolishness</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Deep sorrow</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">24. A Bed of Roses means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,true)">A) A situation full of comfort and ease</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A situation full of thorns</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A decorated bedroom</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A romantic place</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">25. Valid means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Not accepted</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Not logical</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Legally acceptable / sound</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) False</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">26. Hoard / **Horde**. A Horde is:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,true)">A) A group of people</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A secret storage</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A type of metal</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A building</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">27. Multitasking refers to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Doing one task slowly</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Doing many tasks at the same time</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Refusing to work</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Dividing one task into parts</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">28. A Bosom Friend means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A casual friend</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A friend you rarely meet</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A very close and intimate friend</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A friend on social media</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">29. Orthodox means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Modern in beliefs</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Traditional in beliefs</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Careless</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Untrustworthy</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">30. Angry with is used for:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Things</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Situations</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) Persons</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Places</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">31. A Bone of Contention means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A reason for happiness</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A reason for anger</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A reason for disagreement</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A reason for laughter</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">32. Respectfully / **Respectively**. Respectively means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) With respect</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) In the order mentioned</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) With honor</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Politely</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">33. Brooch / Broad. **Brooch** means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Wide</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A decorative pin</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Narrow</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A colorful cloth</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">34. Emigrate / Immigrate. A person leaving his own country to settle elsewhere is said to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Immigrate</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Emigrate</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Navigate</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Relocate</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">35. A Bird of Prey refers to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A harmless bird</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A bird that eats grains</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A bird that preys on other animals</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A bird kept as a pet</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">36. Abstain from means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) To do repeatedly</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) To avoid / refrain from</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) To support</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) To share</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">37. A Bright Spark refers to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A dull person</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A boring individual</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A lively, intelligent person</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) An angry person</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">38. A Bookworm refers to:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Someone who hates reading</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Someone who reads a lot</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Someone who writes books</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A person who collects books</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">39. Prescribe / Proscribe. **Prescribe** means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) To forbid</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) To act quickly</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) To recommend officially (e.g., medicine)</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) To describe something</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">40. A Blank Cheque means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A cheque with no name</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Complete freedom or authority to act</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A cheque without signature</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A cancelled cheque</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">41. Collision / **Collusion**. Collusion means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A crash between two objects</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) A secret agreement for wrongdoing</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) A loud noise</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A mathematical relation</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">42. Anxious about is used for:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Desire</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Worry or concern</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Celebration</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Anger</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">43. Detour means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A straight path</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A shortcut</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A roundabout way</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A blocked road</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">44. Interment means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Marriage ceremony</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Burial of a dead body</div>
+        <div class="option" onclick="checkAnswer(this,false)">C) Final prayer</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) Farewell meeting</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">45. A Bird’s Eye View means:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) A very close view</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) A very distant unclear view</div>
+        <div class="option" onclick="checkAnswer(this,true)">C) A general or broad view of something</div>
+        <div class="option" onclick="checkAnswer(this,false)">D) A painted view of birds</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">46. Choose the correct sentence:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) The teacher spoke soft to the child.</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) The teacher spoke softly to the child.</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">47. Choose the correct sentence:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,true)">A) The committee has made its final decision.</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) The committee have made their final decision.</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">48. Choose the correct sentence:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,true)">A) Bread and butter is on the table.</div>
+        <div class="option" onclick="checkAnswer(this,false)">B) Bread and butter are on the table.</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">49. Choose the correct sentence:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Ali and Ahmed is playing cricket.</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Ali and Ahmed are playing cricket.</div>
+    </div>
+    <button class="next-button" onclick="nextQuestion()">Next</button>
+</div>
+
+<div class="quiz-container">
+    <div class="question">50. Choose the correct sentence:</div>
+    <div class="options">
+        <div class="option" onclick="checkAnswer(this,false)">A) Either Ali or Ahmed are wrong.</div>
+        <div class="option" onclick="checkAnswer(this,true)">B) Either Ali or Ahmed is wrong.</div>
+    </div>
+    <button class="next-button" onclick="submitQuiz()">Submit</button>
+</div>
+
+
+<script>
+let current = 0;
+let score = 0;
+const containers = document.querySelectorAll('.quiz-container');
+
+// Change the button on the last question to 'Submit'
+// Note: Since you provided 48 unique questions, I manually inserted the last two questions you listed 
+// (Choose the correct sentence: Ali/Ahmed and Choose the correct sentence: Either Ali or Ahmed)
+// to make the total 50. I have ensured the very last container (Question 50) uses 'submitQuiz()'.
+const lastContainer = containers[containers.length - 1];
+const lastButton = lastContainer.querySelector('.next-button');
+lastButton.textContent = 'Submit Quiz';
+lastButton.setAttribute('onclick', 'submitQuiz()');
+
+
+function nextQuestion() {
+    // Check if an option has been selected (to prevent skipping)
+    const currentOptions = containers[current].querySelectorAll('.option');
+    let answered = false;
+    currentOptions.forEach(opt => {
+        if (opt.style.pointerEvents === 'none') {
+            answered = true;
+        }
+    });
+
+    if (!answered) {
+        alert("Please select an option before moving to the next question.");
+        return;
+    }
+
+    containers[current].classList.remove('active');
+    current++;
+    if(current < containers.length) {
+        containers[current].classList.add('active');
+    }
+}
+
+function checkAnswer(element, isCorrect) {
+    if(isCorrect) {
+        element.style.backgroundColor = 'lightgreen';
+        score++;
+    } else {
+        element.style.backgroundColor = 'salmon';
+        
+        // Highlight the correct answer for feedback
+        const options = element.parentElement.querySelectorAll('.option');
+        options.forEach(opt => {
+            if (opt.getAttribute('onclick').includes('true')) {
+                opt.style.border = '2px solid lightgreen';
+            }
+        });
+    }
+    // Disable all options after click
+    const options = element.parentElement.querySelectorAll('.option');
+    options.forEach(opt => opt.style.pointerEvents = 'none');
+}
+
+function submitQuiz() {
+    containers[current].classList.remove('active');
+    // Display the final score on a new 'result' div
+    const resultDiv = document.createElement('div');
+    resultDiv.classList.add('quiz-container', 'active');
+    resultDiv.innerHTML = `
+        <h2 style="color: #1f3e96; text-align: center;">Quiz Completed! 🥳</h2>
+        <p style="font-size: 24px; text-align: center;">Your final score is: **${score} out of ${containers.length}**</p>
+        <button class="next-button" onclick="window.location.reload()">Restart Quiz</button>
+    `;
+    document.body.appendChild(resultDiv);
+}
+</script>
+
+</body>
+</html>
